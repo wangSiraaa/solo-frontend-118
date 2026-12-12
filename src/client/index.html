@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>草原兽医巡诊 · 呼伦贝尔</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>草原兽医巡诊登记台</h1>
+    <span id="net-status">联网中</span>
+  </header>
+  <main>
+    <!-- 冷启首包：仅当日牧场巡诊简报，离线填报面板与合流逻辑一律按需再取 -->
+    <h2>当日牧场巡诊简报</h2>
+    <table id="briefing-table">
+      <thead>
+        <tr><th>草场编号</th><th>草场</th><th>旗县</th><th>防疫总闸</th><th>牧户数</th><th>存栏合计</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <section id="offline-placeholder">
+      <p>离线双窗填报面板未加载。展开后才按需拉取断网暂存与复网合流逻辑，保持冷启首包精瘦。</p>
+      <button id="load-offline" type="button">展开离线填报面板</button>
+    </section>
+
+    <section id="offline-panel" hidden>
+      <div class="panels">
+        <div class="panel" id="left-panel">
+          <h3>左窗 · 草场与疫况</h3>
+          <label>草场编号</label><input data-field="pastureId" placeholder="如 P01" />
+          <label>经度</label><input data-field="longitude" placeholder="如 116.12" />
+          <label>纬度</label><input data-field="latitude" placeholder="如 48.27" />
+          <label>疑似疫种</label><input data-field="disease" placeholder="如 口蹄疫" />
+          <label>发病牲畜头数</label><input data-field="headCount" type="number" />
+        </div>
+        <div class="panel" id="right-panel">
+          <h3>右窗 · 药械与冷链</h3>
+          <label>疫苗批号</label><input data-field="vaccineBatch" placeholder="如 FMD-2026-11" />
+          <label>保温箱码</label><input data-field="coolerCode" placeholder="如 CB-07" />
+          <label>消杀用药</label><input data-field="disinfection" placeholder="如 过硫酸氢钾" />
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="btn-offline" type="button">切换断网</button>
+        <button id="btn-flush-leader" type="button">复网合流（独主串行）</button>
+        <button id="btn-flush-race" type="button">复网合流（竞态直投）</button>
+        <span id="queue-badge">待发队列 0 笔</span>
+      </div>
+      <div id="snapshot"><strong>服务端定稿</strong><pre>尚未合流</pre></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

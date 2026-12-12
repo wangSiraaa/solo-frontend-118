@@ -1,0 +1,63 @@
+:root {
+  --grass: #2f6b3f;
+  --grass-light: #e8f2ea;
+  --ink: #1f2a24;
+  --warn: #b4551d;
+  --line: #cdd8d0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: #f6f8f6;
+}
+header {
+  background: var(--grass);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 { font-size: 18px; margin: 0; }
+#net-status { font-size: 13px; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,.2); }
+#net-status.offline { background: var(--warn); }
+main { max-width: 980px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 15px; color: var(--grass); margin: 18px 0 8px; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+th { background: var(--grass-light); }
+.gate-closed { color: var(--warn); font-weight: 700; }
+.gate-open { color: var(--grass); }
+#offline-placeholder {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#offline-placeholder p { margin: 0; font-size: 13px; color: #5a6b60; }
+button {
+  border: none;
+  border-radius: 6px;
+  background: var(--grass);
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: default; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.panel h3 { margin: 0 0 10px; font-size: 14px; color: var(--grass); }
+label { display: block; font-size: 12px; margin: 8px 0 3px; color: #4a5a50; }
+input, select { width: 100%; padding: 7px; border: 1px solid var(--line); border-radius: 5px; font-size: 13px; }
+.toolbar { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#queue-badge { font-size: 12px; background: #fff4e8; color: var(--warn); padding: 4px 10px; border-radius: 12px; }
+#snapshot { margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 12px; }
+#snapshot pre { margin: 6px 0 0; white-space: pre-wrap; }

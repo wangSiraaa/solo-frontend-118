@@ -1,0 +1,15 @@
+{
+  "name": "hulunbuir-grassland-vet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "呼伦贝尔草场巡诊：离线双开疫报、复网因果合流与疫苗调配服务（零依赖、纯 Node 内置模块）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server/server.js",
+    "test": "node --expose-gc --test test/"
+  },
+  "license": "UNLICENSED"
+}
